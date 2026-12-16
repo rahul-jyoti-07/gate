@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GATE 2027 Civil Engineering (CE) Weightage-Ranked Syllabus, Live Countdown & Interactive Manga Ink Preparation Tracker." />
+  <title>GATE 2027 Civil Engineering (CE) — Manga Ink Training Arc & Weightage Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bangers&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            manga: ['Bangers', 'cursive'],
+            hand: ['Architects Daughter', 'cursive'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: {
+              base: '#f9f6f0',
+              card: '#fffdf9',
+              tint: '#f1ece1',
+            },
+            ink: {
+              black: '#111111',
+              charcoal: '#222222',
+              muted: '#4a4741',
+            }
+          },
+          boxShadow: {
+            'ink': '4px 4px 0px #111111',
+            'ink-lg': '6px 6px 0px #111111',
+            'ink-sm': '2px 2px 0px #111111',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Vintage drafting sketchbook + manga screentone dot background */
+    body {
+      background-color: #f9f6f0;
+      background-image:
+        radial-gradient(#11111118 1px, transparent 1px),
+        linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+      background-size: 16px 16px, 64px 64px, 64px 64px;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    /* Manga halftone screentone pattern */
+    .screentone {
+      background-image: radial-gradient(#111111 1.15px, transparent 1.15px);
+      background-size: 6px 6px;
+    }
+
+    .screentone-light {
+      background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+      background-size: 5px 5px;
+    }
+
+    /* Pen cross-hatching fill for progress bars and accents */
+    .crosshatch {
+      background-color: #111111;
+      background-image: repeating-linear-gradient(
+        45deg,
+        #111111,
+        #111111 4px,
+        #333333 4px,
+        #333333 6px
+      );
+    }
+
+    .diagonal-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(17, 17, 17, 0.08),
+        rgba(17, 17, 17, 0.08) 3px,
+        transparent 3px,
+        transparent 8px
+      );
+    }
+
+    /* Sharp Manga Panel Borders & Interactive Hover Lift */
+    .manga-panel {
+      background-color: #fffdf9;
+      border: 2px solid #111111;
+      box-shadow: 4px 4px 0px #111111;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .manga-panel-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #111111;
+    }
+
+    .manga-btn {
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+    .manga-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #111111;
+    }
+    .manga-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    /* Custom Hand-Inked Checkbox with Stamp Bounce */
+    .ink-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #111111;
+      background-color: #fffdf9;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0px #111111;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+    }
+    .ink-checkbox:hover {
+      background-color: #f1ece1;
+      transform: scale(1.06);
+    }
+    .ink-checkbox:checked {
+      background-color: #111111;
+      animation: inkStampBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ink-checkbox:checked::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background-color: #fffdf9;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+
+    @keyframes inkStampBounce {
+      0% { transform: scale(0.75) rotate(-8deg); }
+      55% { transform: scale(1.22) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Floating +Marks Ink Popup */
+    @keyframes floatMarksUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      30% { opacity: 1; transform: translateY(-14px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1); }
+    }
+    .floating-xp {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.06em;
+      font-size: 1.25rem;
+      background: #111111;
+      color: #fffdf9;
+      border: 2px solid #111111;
+      padding: 2px 8px;
+      box-shadow: 2px 2px 0px #4a4741;
+      animation: floatMarksUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll Reveal Manga Panel Entrance */
+    .reveal-panel {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-panel.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Speed-Line & Coat Pulse */
+    @keyframes speedPulse {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.32; }
+    }
+    .speed-lines-anim {
+      animation: speedPulse 3.5s ease-in-out infinite;
+    }
+
+    /* Speech bubble tail */
+    .speech-bubble {
+      position: relative;
+      background: #fffdf9;
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 24px;
+      border-width: 10px 10px 0 0;
+      border-style: solid;
+      border-color: #111111 transparent transparent transparent;
+    }
+
+    /* Dramatic Manga RANK UP Cut-In Overlay */
+    @keyframes cutInSlam {
+      0% { transform: scale(1.4) skewX(-6deg); opacity: 0; }
+      20% { transform: scale(0.96) skewX(-2deg); opacity: 1; }
+      30% { transform: scale(1.02) skewX(0deg); }
+      100% { transform: scale(1) skewX(0deg); opacity: 1; }
+    }
+    .rankup-slam {
+      animation: cutInSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Quest Highlight Pulse */
+    @keyframes questHighlight {
+      0%, 100% { background-color: #fffdf9; }
+      50% { background-color: #f1ece1; }
+    }
+    .quest-spotlight {
+      outline: 3px solid #111111;
+      outline-offset: 2px;
+      animation: questHighlight 0.8s ease-in-out 3;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .manga-panel { box-shadow: none !important; break-inside: avoid; }
+      .reveal-panel { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ink-black selection:text-paper-card">
+
+  <!-- Sticky Manga HUD Bar -->
+  <nav class="sticky top-0 z-40 bg-ink-black text-paper-card border-b-2 border-ink-black py-2 px-3 sm:px-6 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- Left Chapter Tag -->
+      <div class="flex items-center gap-2.5">
+        <a href="#" class="px-2 py-0.5 bg-paper-card text-ink-black font-mono font-extrabold uppercase tracking-wider text-[11px] hover:bg-paper-tint transition-colors">
+          GATE 2027 // CE
+        </a>
+        <span class="hidden lg:inline font-hand text-paper-base tracking-wide">
+          "Every truss stands because every joint holds true."
+        </span>
+      </div>
+
+      <!-- Center Live HUD Status -->
+      <div class="flex items-center gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs">
+        <a href="#checklist-tracker" class="px-2 py-0.5 border border-paper-card/40 hover:border-paper-card transition-colors">
+          RANK: <strong id="hud-rank-badge" class="text-paper-card">E</strong>
+        </a>
+        <a href="#checklist-tracker" class="px-2 py-0.5 border border-paper-card/40 hover:border-paper-card transition-colors">
+          UNLOCKED: <strong id="hud-marks-badge">0.0/100M</strong>
+        </a>
+        <a href="#syllabus-table-section" class="hidden sm:inline-block px-2 py-0.5 border border-paper-card/40 hover:border-paper-card transition-colors">
+          SYLLABUS
+        </a>
+      </div>
+
+      <!-- Right Controls: Sound Toggle + Mock Portal -->
+      <div class="flex items-center gap-2">
+        <button id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Fountain Pen & Manga Sound Effects"
+                class="px-2.5 py-1 bg-paper-card text-ink-black font-mono font-extrabold text-[11px] uppercase hover:bg-paper-tint transition-colors flex items-center gap-1.5">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">SFX: ON</span>
+        </button>
+        <a href="https://gate2027.iitm.ac.in" target="_blank" rel="noopener noreferrer"
+           class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 border border-paper-card text-paper-card font-mono font-bold text-[11px] uppercase hover:bg-paper-card hover:text-ink-black transition-colors">
+          MOCK EXAM ↗
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Manga Cover Panel -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+    <div class="manga-panel overflow-hidden relative">
+      <!-- Top Screentone Accent Bar -->
+      <div class="h-3 w-full screentone-light border-b-2 border-ink-black"></div>
+
+      <div class="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Story & Motivational Title (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 border-2 border-ink-black bg-paper-tint text-xs font-mono font-extrabold uppercase tracking-wider shadow-ink-sm">
+              突破 • BREAKTHROUGH EDITION
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 border-2 border-ink-black bg-ink-black text-paper-card text-xs font-mono font-bold uppercase tracking-wider">
+              ORGANIZER: IIT MADRAS
+            </span>
+          </div>
+
+          <div>
+            <h1 class="font-manga text-4xl sm:text-5xl lg:text-6xl tracking-wider text-ink-black leading-none uppercase">
+              GATE 2027 CIVIL ENGINEERING
+            </h1>
+            <p class="font-hand text-lg sm:text-xl text-ink-charcoal mt-2 font-bold">
+              Weightage Battle-Map, Full Syllabus Codex &amp; Topic-by-Topic Ink Checklist
+            </p>
+          </div>
+
+          <!-- Interactive Motivational Speech Bubble (Click to cycle shonen quotes!) -->
+          <div onclick="cycleMotivationQuote()" title="Click for next Shonen Engineer Quote"
+               class="speech-bubble p-4 max-w-2xl cursor-pointer hover:bg-paper-tint/50 transition-colors group">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-mono text-[10px] font-extrabold uppercase tracking-wider text-ink-muted">
+                SENSEI'S NOTE // CLICK TO CYCLE QUOTE
+              </span>
+              <span class="font-mono text-[10px] font-bold group-hover:translate-x-0.5 transition-transform">↻ NEXT</span>
+            </div>
+            <p id="daily-quote" class="font-hand text-sm sm:text-base text-ink-black leading-relaxed">
+              "Steel bends before it breaks, concrete carries the load in silence—and an engineer who masters the fundamentals conquers the exam hall without fear!"
+            </p>
+          </div>
+
+          <!-- Live Countdown Strip to Feb 20, 2027 -->
+          <div class="border-2 border-ink-black bg-paper-base p-3 sm:p-4 shadow-ink-sm max-w-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 border-b border-ink-black/25 pb-1.5">
+              <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider">
+                ⏳ COUNTDOWN TO GATE 2027 CE (FEB 20, 2027 • 09:30 IST)
+              </span>
+              <span id="countdown-status" class="font-mono text-[10px] font-bold px-1.5 py-0.5 bg-ink-black text-paper-card">
+                ACTIVE ARC
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="border-2 border-ink-black bg-paper-card py-1.5 px-1">
+                <span id="cd-days" class="font-manga text-2xl sm:text-3xl leading-none block">--</span>
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-muted">DAYS</span>
+              </div>
+              <div class="border-2 border-ink-black bg-paper-card py-1.5 px-1">
+                <span id="cd-hours" class="font-manga text-2xl sm:text-3xl leading-none block">--</span>
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-muted">HRS</span>
+              </div>
+              <div class="border-2 border-ink-black bg-paper-card py-1.5 px-1">
+                <span id="cd-mins" class="font-manga text-2xl sm:text-3xl leading-none block">--</span>
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-muted">MIN</span>
+              </div>
+              <div class="border-2 border-ink-black bg-paper-card py-1.5 px-1">
+                <span id="cd-secs" class="font-manga text-2xl sm:text-3xl leading-none block">--</span>
+                <span class="font-mono text-[10px] font-bold uppercase text-ink-muted">SEC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-1 flex flex-wrap items-center gap-3.5 no-print">
+            <a href="https://gate2027.iitm.ac.in" target="_blank" rel="noopener noreferrer"
+               onclick="playPenClick()"
+               class="manga-btn inline-flex items-center gap-2.5 px-5 py-3 bg-ink-black text-paper-card font-bold text-sm tracking-wide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              ENTER OFFICIAL MOCK EXAM (IITM)
+            </a>
+
+            <a href="#checklist-tracker"
+               onclick="playPenClick()"
+               class="manga-btn inline-flex items-center gap-2 px-5 py-3 bg-paper-card text-ink-black font-bold text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+              OPEN TOPIC CHECKLIST
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Custom Pen-and-Ink Anime Civil Engineer Illustration Panel (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="border-2 border-ink-black bg-paper-base p-3 shadow-ink relative overflow-hidden group">
+            <!-- Japanese Manga Stamp -->
+            <div class="absolute top-3 right-3 z-10 border-2 border-ink-black bg-paper-card px-2 py-1 text-center shadow-ink-sm">
+              <span class="block font-manga text-sm tracking-widest leading-none">合格祈願</span>
+              <span class="block font-mono text-[9px] font-bold uppercase">AIR-1 MINDSET</span>
+            </div>
+
+            <!-- Hand-Inked Anime Protagonist + Suspension Bridge & Truss SVG Artwork -->
+            <svg viewBox="0 0 420 270" class="w-full h-auto block" role="img" aria-label="Pen and ink anime civil engineer standing before a suspension bridge and steel truss">
+              <defs>
+                <pattern id="inkHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#111111" stroke-width="1.2" />
+                </pattern>
+                <pattern id="inkDots" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.9" fill="#111111" fill-opacity="0.35" />
+                </pattern>
+              </defs>
+
+              <!-- Sky & Speed Lines (Shonen Manga Dramatic Focus) -->
+              <rect x="0" y="0" width="420" height="270" fill="#fffdf9" />
+              <g stroke="#111111" stroke-width="1.2" class="speed-lines-anim">
+                <line x1="210" y1="120" x2="0" y2="0" />
+                <line x1="210" y1="120" x2="90" y2="0" />
+                <line x1="210" y1="120" x2="180" y2="0" />
+                <line x1="210" y1="120" x2="270" y2="0" />
+                <line x1="210" y1="120" x2="360" y2="0" />
+                <line x1="210" y1="120" x2="420" y2="25" />
+                <line x1="210" y1="120" x2="420" y2="85" />
+                <line x1="210" y1="120" x2="0" y2="65" />
+              </g>
+
+              <!-- Ink Sun / Moon Halo behind protagonist -->
+              <circle cx="235" cy="115" r="56" fill="url(#inkDots)" stroke="#111111" stroke-width="2" />
+              <circle cx="235" cy="115" r="48" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="4 3" />
+
+              <!-- Background Suspension Bridge Towers & Catenary Cables -->
+              <g stroke="#111111" fill="none">
+                <!-- Left Tower -->
+                <rect x="42" y="55" width="14" height="155" fill="#fffdf9" stroke-width="2.2" />
+                <line x1="42" y1="80" x2="56" y2="95" stroke-width="1.5" />
+                <line x1="56" y1="80" x2="42" y2="95" stroke-width="1.5" />
+                <line x1="42" y1="115" x2="56" y2="130" stroke-width="1.5" />
+                <line x1="56" y1="115" x2="42" y2="130" stroke-width="1.5" />
+
+                <!-- Right Tower -->
+                <rect x="348" y="68" width="12" height="142" fill="#fffdf9" stroke-width="2" />
+                <line x1="348" y1="90" x2="360" y2="104" stroke-width="1.4" />
+                <line x1="360" y1="90" x2="348" y2="104" stroke-width="1.4" />
+
+                <!-- Main Parabolic Suspension Cable -->
+                <path d="M 0 118 Q 24 105 49 58 Q 198 188 354 70 Q 385 102 420 120" stroke-width="2.5" />
+                <path d="M 49 63 Q 198 193 354 75" stroke-width="1.2" />
+
+                <!-- Vertical Hanger Ropes -->
+                <line x1="80" y1="92" x2="80" y2="178" stroke-width="1" />
+                <line x1="110" y1="115" x2="110" y2="178" stroke-width="1" />
+                <line x1="140" y1="131" x2="140" y2="178" stroke-width="1" />
+                <line x1="170" y1="141" x2="170" y2="178" stroke-width="1" />
+                <line x1="200" y1="145" x2="200" y2="178" stroke-width="1" />
+                <line x1="290" y1="122" x2="290" y2="178" stroke-width="1" />
+                <line x1="320" y1="101" x2="320" y2="178" stroke-width="1" />
+
+                <!-- Truss Bridge Deck -->
+                <rect x="0" y="178" width="420" height="12" fill="#111111" />
+                <line x1="0" y1="174" x2="420" y2="174" stroke-width="1.8" />
+              </g>
+
+              <!-- Ground / Cliff Hatching -->
+              <path d="M 0 210 L 160 210 L 290 222 L 420 214 L 420 270 L 0 270 Z" fill="url(#inkHatch)" stroke="#111111" stroke-width="2.2" />
+
+              <!-- Anime Civil Engineer Protagonist -->
+              <g transform="translate(185, 78)">
+                <!-- Flowing Anime Coat / Cape in the wind -->
+                <path d="M 35 66 Q 10 85 -14 118 L 16 122 Q 26 105 38 96 Z" fill="#111111" stroke="#111111" stroke-width="2" />
+                <path d="M 65 66 Q 92 84 118 112 L 88 120 Q 75 102 62 94 Z" fill="#111111" stroke="#111111" stroke-width="2" />
+
+                <!-- Torso / Shirt & Tie -->
+                <path d="M 36 62 L 64 62 L 68 126 L 32 126 Z" fill="#fffdf9" stroke="#111111" stroke-width="2.4" />
+                <path d="M 36 62 L 46 88 L 34 126" fill="none" stroke="#111111" stroke-width="2.2" />
+                <path d="M 64 62 L 54 88 L 66 126" fill="none" stroke="#111111" stroke-width="2.2" />
+                <polygon points="48,66 52,66 54,96 50,104 46,96" fill="#111111" />
+
+                <!-- Left Arm holding Rolled Structural Blueprint Scroll -->
+                <path d="M 35 66 L 20 96 L 38 104" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 35 66 L 20 96 L 38 104" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <g transform="rotate(-24 38 102)">
+                  <rect x="14" y="96" width="54" height="11" fill="#fffdf9" stroke="#111111" stroke-width="2" />
+                  <line x1="25" y1="96" x2="25" y2="107" stroke="#111111" stroke-width="2" />
+                  <line x1="56" y1="96" x2="56" y2="107" stroke="#111111" stroke-width="2" />
+                </g>
+
+                <!-- Right Arm clenched fist of determination -->
+                <path d="M 65 66 L 78 96 L 68 112" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 65 66 L 78 96 L 68 112" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="67" cy="114" r="5" fill="#fffdf9" stroke="#111111" stroke-width="2" />
+
+                <!-- Legs -->
+                <path d="M 36 126 L 32 186 L 46 186 L 50 144 L 54 186 L 68 186 L 64 126 Z" fill="#111111" />
+
+                <!-- Anime Head & Sharp Jawline -->
+                <path d="M 38 34 L 38 48 L 50 58 L 62 48 L 62 34 Z" fill="#fffdf9" stroke="#111111" stroke-width="2.2" />
+                <path d="M 41 41 L 47 43" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+                <path d="M 59 41 L 53 43" stroke="#111111" stroke-width="2" stroke-linecap="round" />
+                <circle cx="44.5" cy="45" r="1.6" fill="#111111" />
+                <circle cx="55.5" cy="45" r="1.6" fill="#111111" />
+                <path d="M 47 52 Q 51 53.5 54 51" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" />
+
+                <!-- Spiky Anime Hair under Engineer Hard Hat -->
+                <path d="M 34 36 L 28 45 L 37 42 L 33 50 L 39 46" fill="#111111" />
+                <path d="M 66 36 L 72 45 L 63 42 L 67 50 L 61 46" fill="#111111" />
+
+                <!-- Civil Engineer Safety Helmet -->
+                <path d="M 32 34 C 32 16, 68 16, 68 34 Z" fill="#fffdf9" stroke="#111111" stroke-width="2.4" />
+                <path d="M 27 34 L 73 34" stroke="#111111" stroke-width="3" stroke-linecap="round" />
+                <path d="M 46 18 L 46 33 M 54 18 L 54 33" stroke="#111111" stroke-width="1.5" />
+              </g>
+
+              <!-- Ink Splatter Accents -->
+              <circle cx="38" cy="34" r="3" fill="#111111" />
+              <circle cx="46" cy="28" r="1.5" fill="#111111" />
+              <circle cx="385" cy="235" r="4" fill="#111111" />
+              <circle cx="395" cy="228" r="2" fill="#111111" />
+            </svg>
+
+            <div class="border-t-2 border-ink-black pt-2 mt-1 flex items-center justify-between text-[11px] font-mono font-bold">
+              <span>FIG 1.0: ROAD TO IIT MADRAS</span>
+              <span>TARGET: 85+ MARKS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- PANEL 01: EXAM DATES & BLUEPRINT SPECS -->
+    <section aria-label="GATE 2027 Exam Dates and Pattern" class="reveal-panel">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-2.5 py-1 bg-ink-black text-paper-card font-mono text-xs font-extrabold uppercase">PANEL 01 // OVERVIEW</span>
+        <h2 class="font-manga text-2xl sm:text-3xl tracking-wider uppercase">Exam Schedule &amp; Battle Rules</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1: Exam Date -->
+        <div class="manga-panel manga-panel-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-extrabold uppercase px-2 py-0.5 border border-ink-black bg-paper-tint">EXAM DATE</span>
+            <span class="font-manga text-lg">★</span>
+          </div>
+          <p class="font-manga text-2xl sm:text-3xl tracking-wide text-ink-black mt-1">FEB 20, 2027</p>
+          <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">
+            Expected CE slot inside the official <strong>Feb 6, 7, 13, 14, 20 &amp; 21, 2027</strong> CBT window (Forenoon / Afternoon shifts).
+          </p>
+        </div>
+
+        <!-- Card 2: Result Date -->
+        <div class="manga-panel manga-panel-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-extrabold uppercase px-2 py-0.5 border border-ink-black bg-paper-tint">SCORECARD</span>
+            <span class="font-manga text-lg">✦</span>
+          </div>
+          <p class="font-manga text-2xl sm:text-3xl tracking-wide text-ink-black mt-1">MAR 19, 2027</p>
+          <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">
+            Official result declaration by IIT Madras. GATE 2027 score stays valid for <strong>3 years</strong> (M.Tech / PhD / PSUs).
+          </p>
+        </div>
+
+        <!-- Card 3: Exam Format -->
+        <div class="manga-panel manga-panel-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-extrabold uppercase px-2 py-0.5 border border-ink-black bg-paper-tint">FORMAT</span>
+            <span class="font-manga text-lg">⚔</span>
+          </div>
+          <p class="font-manga text-2xl sm:text-3xl tracking-wide text-ink-black mt-1">100 MARKS • 3 HRS</p>
+          <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">
+            <strong>65 Questions</strong> total: 10 General Aptitude (15M) + 55 Core Civil &amp; Engg. Maths (85M). Virtual calculator provided.
+          </p>
+        </div>
+
+        <!-- Card 4: Marking Rules -->
+        <div class="manga-panel manga-panel-hover p-5 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-xs font-extrabold uppercase px-2 py-0.5 border border-ink-black bg-paper-tint">PENALTY RULE</span>
+            <span class="font-manga text-lg">⚡</span>
+          </div>
+          <p class="font-manga text-2xl sm:text-3xl tracking-wide text-ink-black mt-1">MCQs ONLY (-1/3)</p>
+          <p class="text-xs text-ink-muted mt-1.5 leading-relaxed">
+            <strong>-1/3</strong> for 1-mark MCQs &amp; <strong>-2/3</strong> for 2-mark MCQs. <strong>Zero negative marking</strong> on MSQs &amp; NATs!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 02: FULL SYLLABUS TABLE RANKED BY WEIGHTAGE MARKS -->
+    <section id="syllabus-table-section" aria-label="GATE 2027 CE Syllabus Ranked by Weightage" class="reveal-panel">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-3 mb-1">
+            <span class="px-2.5 py-1 bg-ink-black text-paper-card font-mono text-xs font-extrabold uppercase">PANEL 02 // CODEX</span>
+            <h2 class="font-manga text-2xl sm:text-3xl tracking-wider uppercase">Syllabus Codex — Ranked by Weightage Marks</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted">
+            Complete IIT Madras GATE 2027 CE syllabus (8 revised technical sections + General Aptitude) ordered from highest to lowest expected marks.
+          </p>
+        </div>
+
+        <!-- Table Search & Tier Filter -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 no-print">
+          <select id="table-tier-filter" onchange="playPenClick(); renderSyllabusTable();"
+                  class="px-3 py-2 border-2 border-ink-black bg-paper-card text-xs font-mono font-bold focus:outline-none shadow-ink-sm cursor-pointer">
+            <option value="ALL">ALL TIERS (9 SECTIONS)</option>
+            <option value="TIER-S">TIER-S ONLY (TOP 3)</option>
+            <option value="TIER-A">TIER-A ONLY (CORE)</option>
+            <option value="TIER-B">TIER-B &amp; C (HIGH ROI)</option>
+          </select>
+
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="table-search" oninput="renderSyllabusTable()"
+                   placeholder="Search topics (Soil, RCC, CPM)..."
+                   class="w-full pl-9 pr-3 py-2 border-2 border-ink-black bg-paper-card text-xs sm:text-sm font-medium focus:outline-none shadow-ink-sm" />
+            <svg class="w-4 h-4 text-ink-black absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ink-Bordered Responsive Table -->
+      <div class="manga-panel overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-ink-black text-paper-card font-mono text-xs uppercase tracking-wider border-b-2 border-ink-black">
+                <th class="py-3.5 px-4 w-20 text-center">Rank</th>
+                <th class="py-3.5 px-4 w-56">Section &amp; Title</th>
+                <th class="py-3.5 px-4 w-44">Expected Marks</th>
+                <th class="py-3.5 px-4 w-36 hidden md:table-cell">Priority Tier</th>
+                <th class="py-3.5 px-4">Complete GATE 2027 Syllabus Topics</th>
+              </tr>
+            </thead>
+            <tbody id="syllabus-table-body" class="divide-y-2 divide-ink-black text-xs sm:text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="table-empty-state" class="hidden p-8 text-center font-hand text-base text-ink-muted">
+          No syllabus rows matched your search filter.
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 03: MOTIVATIONAL PREPARATION TRACKER & TOPIC-BY-TOPIC CHECKLIST -->
+    <section id="checklist-tracker" aria-label="Topic by Topic Preparation Checklist" class="reveal-panel">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-3 mb-1">
+            <span class="px-2.5 py-1 bg-ink-black text-paper-card font-mono text-xs font-extrabold uppercase">PANEL 03 // TRAINING ARC</span>
+            <h2 class="font-manga text-2xl sm:text-3xl tracking-wider uppercase">Training Arc — Topic-by-Topic Checklist</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-ink-muted">
+            Tick off each of the 32 syllabus topics as you master concepts &amp; PYQs. Level up your Shonen Engineer Rank!
+          </p>
+        </div>
+
+        <!-- Interactive Quest & Backup Controls -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="drawRandomQuest()" class="manga-btn px-3.5 py-1.5 bg-ink-black text-paper-card font-mono text-xs font-extrabold flex items-center gap-1.5">
+            <span>🎲 DRAW NEXT QUEST</span>
+          </button>
+          <button onclick="exportProgressJSON()" class="manga-btn px-3 py-1.5 bg-paper-card text-xs font-mono font-bold" title="Download backup JSON">
+            ↓ BACKUP
+          </button>
+          <button onclick="document.getElementById('import-file-input').click()" class="manga-btn px-3 py-1.5 bg-paper-card text-xs font-mono font-bold" title="Restore from backup JSON">
+            ↑ RESTORE
+          </button>
+          <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importProgressJSON(event)" />
+          <button onclick="window.print()" class="manga-btn px-3 py-1.5 bg-paper-card text-xs font-mono font-bold">
+            🖨 PRINT
+          </button>
+          <button id="reset-btn" onclick="handleSafeReset()" class="manga-btn px-3 py-1.5 bg-paper-tint text-xs font-mono font-bold">
+            RESET
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Shonen Rank & Mastery HUD -->
+      <div class="manga-panel p-5 sm:p-6 mb-6 diagonal-hatch">
+        <div class="bg-paper-card border-2 border-ink-black p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Rank Badge -->
+          <div class="lg:col-span-4 flex items-center gap-4 border-b-2 lg:border-b-0 lg:border-r-2 border-ink-black pb-4 lg:pb-0 lg:pr-4">
+            <div class="w-16 h-16 bg-ink-black text-paper-card flex flex-col items-center justify-center flex-shrink-0 border-2 border-ink-black shadow-ink-sm">
+              <span class="font-mono text-[10px] uppercase tracking-widest opacity-80">RANK</span>
+              <span id="shonen-rank-letter" class="font-manga text-3xl leading-none mt-0.5">E</span>
+            </div>
+            <div>
+              <span class="font-mono text-[11px] font-bold uppercase text-ink-muted">CURRENT ENGINEER TITLE</span>
+              <h3 id="shonen-rank-title" class="font-manga text-xl sm:text-2xl tracking-wide text-ink-black">
+                APPRENTICE DRAFTER
+              </h3>
+              <p id="shonen-rank-quote" class="font-hand text-xs text-ink-charcoal mt-0.5">
+                "Pick up your pen! Your first solved equation ignites the arc."
+              </p>
+            </div>
+          </div>
+
+          <!-- Progress Bar & Filter Controls -->
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono font-bold">
+              <span>TOPICS MASTERED: <strong id="topics-completed-count" class="text-base">0 / 32</strong></span>
+              <span>ESTIMATED MARKS UNLOCKED: <strong id="marks-unlocked-count" class="text-base">0.0 / 100</strong></span>
+              <span id="overall-percent-label" class="px-2 py-0.5 bg-ink-black text-paper-card">0%</span>
+            </div>
+
+            <!-- Hand-inked Outer Progress Bar -->
+            <div class="w-full h-5 border-2 border-ink-black bg-paper-base p-0.5 overflow-hidden">
+              <div id="overall-progress-bar" class="h-full crosshatch transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
+              <!-- Status Filter Tabs -->
+              <div class="inline-flex border-2 border-ink-black bg-paper-base">
+                <button onclick="setChecklistFilter('ALL')" id="filter-btn-ALL" class="px-2.5 py-1 font-mono text-[11px] font-extrabold bg-ink-black text-paper-card">
+                  ALL (32)
+                </button>
+                <button onclick="setChecklistFilter('REMAINING')" id="filter-btn-REMAINING" class="px-2.5 py-1 font-mono text-[11px] font-bold border-l-2 border-ink-black hover:bg-paper-tint">
+                  REMAINING
+                </button>
+                <button onclick="setChecklistFilter('MASTERED')" id="filter-btn-MASTERED" class="px-2.5 py-1 font-mono text-[11px] font-bold border-l-2 border-ink-black hover:bg-paper-tint">
+                  MASTERED
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 font-mono text-[11px]">
+                <button onclick="playPenClick(); expandCollapseAllChecklist(true);" class="underline font-bold hover:text-ink-muted">Expand All</button>
+                <span>•</span>
+                <button onclick="playPenClick(); expandCollapseAllChecklist(false);" class="underline font-bold hover:text-ink-muted">Collapse All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Granular Section-by-Section Topic Checklist Grid -->
+      <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- PANEL 04: FINAL MOTIVATIONAL PANEL & OFFICIAL MOCK TEST CTA -->
+    <section aria-label="Mock Test Portal Banner" class="reveal-panel manga-panel p-6 sm:p-8 bg-ink-black text-paper-card relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block px-2.5 py-0.5 bg-paper-card text-ink-black font-mono text-xs font-extrabold uppercase">
+            PANEL 04 // FINAL BOSS ARENA • CBT SIMULATION
+          </span>
+          <h2 class="font-manga text-3xl sm:text-4xl tracking-wider uppercase text-paper-card">
+            DON'T JUST READ THE BLUEPRINT — TEST IT UNDER PRESSURE!
+          </h2>
+          <p class="font-hand text-sm sm:text-base text-paper-tint leading-relaxed">
+            "In the GATE arena, speed with the virtual scientific calculator and calm precision on MSQs separate top-100 rankers from the crowd. Step into the official IIT Madras mock portal now."
+          </p>
+        </div>
+
+        <a href="https://gate2027.iitm.ac.in" target="_blank" rel="noopener noreferrer"
+           onclick="playPenClick()"
+           class="flex-shrink-0 inline-flex items-center gap-3 px-6 py-4 bg-paper-card text-ink-black font-extrabold text-sm sm:text-base border-2 border-paper-card hover:bg-paper-tint transition-all shadow-[4px_4px_0px_#666666]">
+          <span>LAUNCH GATE 2027 MOCK EXAM</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ink-Styled Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-2">
+    <div class="border-t-2 border-ink-black pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="font-hand text-ink-charcoal text-center sm:text-left">
+        "Build your foundation deep, keep your mind unshakable—GATE 2027 is yours to conquer."
+      </div>
+      <div class="px-4 py-1.5 border-2 border-ink-black bg-paper-card font-mono font-extrabold text-xs shadow-ink-sm">
+        Created by &amp; Copyright © Rahul_Jyoti_7
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Dramatic Manga RANK UP Cut-In Modal -->
+  <div id="rankup-modal" onclick="closeRankUpModal()"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-black/80 p-4 cursor-pointer backdrop-blur-[1px]">
+    <div id="rankup-card" onclick="event.stopPropagation()"
+         class="max-w-lg w-full bg-paper-card border-4 border-ink-black shadow-[8px_8px_0px_#111111] p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="h-3 w-full screentone border-b-2 border-ink-black absolute top-0 left-0"></div>
+      <span class="inline-block mt-2 px-3 py-1 bg-ink-black text-paper-card font-mono text-xs font-extrabold uppercase tracking-widest">
+        ⚡ BREAKTHROUGH ACHIEVED ⚡
+      </span>
+      <h2 class="font-manga text-5xl sm:text-6xl tracking-wider text-ink-black mt-3 leading-none">
+        RANK UP!
+      </h2>
+      <div class="my-4 inline-flex items-center justify-center w-24 h-24 bg-ink-black text-paper-card border-4 border-ink-black shadow-ink">
+        <span id="modal-rank-letter" class="font-manga text-6xl leading-none">D</span>
+      </div>
+      <h3 id="modal-rank-title" class="font-manga text-2xl sm:text-3xl tracking-wide text-ink-black uppercase">
+        IRON-WILL CADET
+      </h3>
+      <p id="modal-rank-quote" class="font-hand text-sm sm:text-base text-ink-charcoal mt-2">
+        "First ink spilled on paper! Consistency beats raw talent every single day."
+      </p>
+      <button onclick="closeRankUpModal()"
+              class="manga-btn mt-6 px-6 py-2.5 bg-ink-black text-paper-card font-mono text-xs font-extrabold uppercase tracking-wider">
+        CONTINUE TRAINING ARC →
+      </button>
+    </div>
+  </div>
+
+  <!-- Ink Toast Notification -->
+  <div id="ink-toast" class="fixed bottom-5 right-5 z-40 transform translate-y-24 opacity-0 transition-all duration-200 pointer-events-none bg-ink-black text-paper-card border-2 border-ink-black px-4 py-2.5 shadow-ink font-mono text-xs font-bold">
+    <span id="ink-toast-text">Topic checked!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED WEB AUDIO API FOUNTAIN PEN & MANGA SFX ENGINE (OFFLINE SAFE)
+    // =========================================================================
+    let soundEnabled = JSON.parse(localStorage.getItem('gate2027_sfx_enabled') ?? 'true');
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'SFX: ON';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'SFX: OFF';
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('gate2027_sfx_enabled', JSON.stringify(soundEnabled));
+      updateSoundUI();
+      if (soundEnabled) playPenClick();
+    }
+
+    // Crisp fountain-pen nib scratch & ink stamp sound
+    function playPenScratch(isChecking = true) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Filtered white noise burst for nib-on-paper friction
+        const bufferSize = ctx.sampleRate * 0.09;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.45));
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(isChecking ? 2400 : 1500, now);
+        filter.Q.setValueAtTime(2.5, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        whiteNoise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        whiteNoise.start(now);
+
+        // Crisp tonal confirmation tick
+        if (isChecking) {
+          const osc = ctx.createOscillator();
+          const oscGain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now + 0.03);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+          oscGain.gain.setValueAtTime(0.1, now + 0.03);
+          oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(oscGain);
+          oscGain.connect(ctx.destination);
+          osc.start(now + 0.03);
+          osc.stop(now + 0.12);
+        }
+      } catch (e) {}
+    }
+
+    // Subtle paper tap for UI buttons
+    function playPenClick() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      } catch (e) {}
+    }
+
+    // Dramatic Shonen Taiko Drum + Rising Power Chord for Rank-Up
+    function playRankUpFanfare() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Taiko low impact
+        const drum = ctx.createOscillator();
+        const drumGain = ctx.createGain();
+        drum.type = 'sine';
+        drum.frequency.setValueAtTime(150, now);
+        drum.frequency.exponentialRampToValueAtTime(42, now + 0.35);
+        drumGain.gain.setValueAtTime(0.35, now);
+        drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        drum.connect(drumGain);
+        drumGain.connect(ctx.destination);
+        drum.start(now);
+        drum.stop(now + 0.38);
+
+        // Rising arpeggio notes
+        const notes = [440, 554.37, 659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = now + 0.08 + i * 0.07;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.32);
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. COMPLETE GATE 2027 CIVIL ENGINEERING SYLLABUS DATA (9 SECTIONS, 32 TOPICS)
+    // =========================================================================
+    const gate2027Syllabus = [
+      {
+        id: 'structural',
+        rank: 1,
+        sectionCode: 'Section 2',
+        title: 'Structural Engineering',
+        weightage: '16 – 19 Marks',
+        avgMarks: 17.5,
+        tier: 'TIER-S • TOP PRIORITY',
+        topics: [
+          {
+            id: 'struct-em',
+            name: 'Engineering Mechanics',
+            desc: 'System of forces, free-body diagrams, equilibrium equations; internal forces in structures; friction & applications; center of mass; free vibrations of undamped SDOF systems.'
+          },
+          {
+            id: 'struct-som',
+            name: 'Solid Mechanics (Strength of Materials)',
+            desc: 'Bending moment & shear force in determinate beams; simple stress-strain relationships; bending theory, flexural & shear stresses, shear centre; uniform torsion, column buckling, combined stresses.'
+          },
+          {
+            id: 'struct-sa',
+            name: 'Structural Analysis',
+            desc: 'Determinate & indeterminate structures by force/energy methods; superposition; trusses, arches, beams, cables & frames; slope deflection & moment distribution; influence lines; stiffness & flexibility methods.'
+          },
+          {
+            id: 'struct-rcc',
+            name: 'Concrete Structures (RCC & PSC)',
+            desc: 'Working stress & Limit state design concepts; singly & doubly reinforced beams, flanged beams, slabs, columns & footings; bond, development length & anchorage; basic concepts of prestressed concrete.'
+          },
+          {
+            id: 'struct-steel',
+            name: 'Steel Structures',
+            desc: 'Working stress & Limit state design; tension & compression members, beams & beam-columns, column bases; simple & eccentric connections, beam-column connections, plate girders & trusses; plastic analysis.'
+          }
+        ]
+      },
+      {
+        id: 'aptitude',
+        rank: 2,
+        sectionCode: 'Section GA',
+        title: 'General Aptitude (GA)',
+        weightage: '15 Marks (Fixed)',
+        avgMarks: 15.0,
+        tier: 'TIER-S • GUARANTEED 15%',
+        topics: [
+          {
+            id: 'ga-verbal',
+            name: 'Verbal Aptitude',
+            desc: 'Basic English grammar (tenses, articles, adjectives, prepositions, conjunctions, verb-noun agreement); basic vocabulary (words, idioms & phrases in context); reading comprehension; narrative sequencing.'
+          },
+          {
+            id: 'ga-quant',
+            name: 'Quantitative Aptitude',
+            desc: 'Data interpretation (bar graphs, pie charts, 2D/3D plots, maps & tables); ratios, percentages, powers, exponents & logarithms, permutations & combinations, series; mensuration & geometry; elementary statistics & probability.'
+          },
+          {
+            id: 'ga-analytical',
+            name: 'Analytical Aptitude',
+            desc: 'Logic: deduction and induction; analogy; numerical relations and reasoning.'
+          },
+          {
+            id: 'ga-spatial',
+            name: 'Spatial Aptitude',
+            desc: 'Transformation of shapes: translation, rotation, scaling, mirroring, assembling & grouping; paper folding, cutting, and patterns in 2 and 3 dimensions.'
+          }
+        ]
+      },
+      {
+        id: 'geotechnical',
+        rank: 3,
+        sectionCode: 'Section 3',
+        title: 'Geotechnical Engineering',
+        weightage: '13 – 15 Marks',
+        avgMarks: 14.0,
+        tier: 'TIER-S • CORE PILLAR',
+        topics: [
+          {
+            id: 'geo-soil',
+            name: 'Soil Mechanics',
+            desc: 'Three-phase system, index properties & IS classification; 1D & 2D permeability, seepage, flow nets, uplift, piping & quicksand; effective stress; compaction; 1D consolidation; shear strength, Mohr’s circle & triaxial tests.'
+          },
+          {
+            id: 'geo-foundation',
+            name: 'Foundation Engineering',
+            desc: 'Sub-surface investigations (SPT, CPT, plate load test); Rankine & Coulomb earth pressure; slope stability (Bishop’s method); Boussinesq stress distribution; Terzaghi & Meyerhof shallow foundations; settlement; pile load capacity & group efficiency.'
+          }
+        ]
+      },
+      {
+        id: 'mathematics',
+        rank: 4,
+        sectionCode: 'Section 1',
+        title: 'Engineering Mathematics',
+        weightage: '12 – 13 Marks',
+        avgMarks: 12.5,
+        tier: 'TIER-A • HIGH ACCURACY',
+        topics: [
+          {
+            id: 'math-linalg',
+            name: 'Linear Algebra',
+            desc: 'Matrix algebra; systems of linear equations; eigenvalues and eigenvectors.'
+          },
+          {
+            id: 'math-calc',
+            name: 'Calculus & Vector Calculus',
+            desc: 'Limits, continuity, differentiability, mean value theorems, maxima/minima, Taylor series; definite/indefinite integrals, area & volume; partial & total derivatives; gradient, divergence, curl; line, surface & volume integrals.'
+          },
+          {
+            id: 'math-de',
+            name: 'Differential Equations (ODE & PDE)',
+            desc: 'First order linear/non-linear ODEs; higher order linear ODEs with constant coefficients; Euler-Cauchy equations; Fourier series; separation of variables; 1D diffusion, 1D wave & 2D Laplace equations.'
+          },
+          {
+            id: 'math-prob',
+            name: 'Probability and Statistics',
+            desc: 'Sampling theorems; conditional probability; mean, median, mode & standard deviation; discrete & continuous random variables, Binomial, Poisson & Normal distributions; linear regression.'
+          },
+          {
+            id: 'math-num',
+            name: 'Numerical Methods',
+            desc: 'Error analysis; numerical solutions of linear & non-linear algebraic equations (Newton-Raphson); Newton’s & Lagrange polynomials; numerical differentiation; Trapezoidal & Simpson’s rule; single & multi-step ODE methods.'
+          }
+        ]
+      },
+      {
+        id: 'water',
+        rank: 5,
+        sectionCode: 'Section 4',
+        title: 'Water Resources Engineering',
+        weightage: '11 – 13 Marks',
+        avgMarks: 12.0,
+        tier: 'TIER-A • CORE PILLAR',
+        topics: [
+          {
+            id: 'wre-fm',
+            name: 'Fluid Mechanics',
+            desc: 'Properties of fluids, fluid statics; continuity, momentum & energy equations; potential flow, laminar & turbulent flow; flow in pipes, pipe networks; boundary layer growth; lift and drag.'
+          },
+          {
+            id: 'wre-hydraulics',
+            name: 'Hydraulics & Open Channel Flow',
+            desc: 'Forces on immersed bodies; channel/pipe flow measurement; dimensional analysis & similitude; hydraulic machines (pumps & turbines); specific energy, critical flow, hydraulic jump, uniform & gradually varied flow (GVF).'
+          },
+          {
+            id: 'wre-hydrology',
+            name: 'Hydrology',
+            desc: 'Hydrologic cycle, precipitation, evaporation, evapo-transpiration, infiltration; unit hydrographs & hydrograph analysis; reservoir capacity, flood estimation & routing; groundwater hydrology & Darcy’s law.'
+          },
+          {
+            id: 'wre-irrigation',
+            name: 'Irrigation Engineering',
+            desc: 'Irrigation systems & methods; crop water requirements (duty, delta, evapo-transpiration); gravity dams & spillways; lined & unlined canals, design of weirs on permeable foundation; cross-drainage structures.'
+          }
+        ]
+      },
+      {
+        id: 'environmental',
+        rank: 6,
+        sectionCode: 'Section 5',
+        title: 'Environmental Engineering',
+        weightage: '10 – 12 Marks',
+        avgMarks: 11.0,
+        tier: 'TIER-A • FORMULA SCORING',
+        topics: [
+          {
+            id: 'env-water',
+            name: 'Water & Wastewater Quality and Treatment',
+            desc: 'Physical, chemical & biological water quality parameters; water distribution & drinking water treatment; sewerage design, BOD kinetics, primary & secondary wastewater treatment (ASP, trickling filters); sludge disposal & reuse.'
+          },
+          {
+            id: 'env-air',
+            name: 'Air Pollution & Control',
+            desc: 'Types of air pollutants, sources and impacts; air pollution meteorology (lapse rates, plume behavior); air pollution control equipment; air quality standards and limits.'
+          },
+          {
+            id: 'env-msw',
+            name: 'Municipal Solid Wastes',
+            desc: 'Characteristics, generation, collection & transportation of solid wastes; engineered systems for solid waste management (reuse/recycle, energy recovery, composting, landfilling & disposal).'
+          }
+        ]
+      },
+      {
+        id: 'transportation',
+        rank: 7,
+        sectionCode: 'Section 6',
+        title: 'Transportation Engineering',
+        weightage: '8 – 10 Marks',
+        avgMarks: 9.0,
+        tier: 'TIER-B • HIGH ROI',
+        topics: [
+          {
+            id: 'trans-infra',
+            name: 'Transportation Infrastructure (Highway, Railway & Airport)',
+            desc: 'Geometric design of highways (cross-section, SSD/OSD, horizontal & vertical curves, superelevation); railway track geometry (speed & cant); airport runway length calculations, corrections & taxiway design.'
+          },
+          {
+            id: 'trans-pavement',
+            name: 'Highway Pavements',
+            desc: 'Highway materials & tests; desirable properties of bituminous paving mixes (Marshall mix design); design factors & IRC design of flexible and rigid pavements.'
+          },
+          {
+            id: 'trans-traffic',
+            name: 'Traffic Engineering',
+            desc: 'Traffic flow & speed studies, peak hour factor, accident studies; microscopic & macroscopic traffic flow relationships; traffic signs; signal design by Webster’s method; intersections & highway capacity.'
+          }
+        ]
+      },
+      {
+        id: 'geomatics',
+        rank: 8,
+        sectionCode: 'Section 7',
+        title: 'Geomatics Engineering',
+        weightage: '4 – 6 Marks',
+        avgMarks: 5.0,
+        tier: 'TIER-B • COMPACT & QUICK',
+        topics: [
+          {
+            id: 'geo-surveying',
+            name: 'Principles of Surveying',
+            desc: 'Errors and adjustments; maps, scale & coordinate systems; distance and angle measurement; levelling & trigonometric levelling; traversing & triangulation; total station; horizontal and vertical curves.'
+          },
+          {
+            id: 'geo-photo',
+            name: 'Photogrammetry and Remote Sensing (2027 Revised)',
+            desc: 'Aerial photogrammetry scale and flying height; basics of remote sensing and Geographic Information Systems (GIS).'
+          }
+        ]
+      },
+      {
+        id: 'construction',
+        rank: 9,
+        sectionCode: 'Section 8',
+        title: 'Construction Materials & Management',
+        weightage: '2 – 4 Marks',
+        avgMarks: 4.0,
+        tier: 'TIER-C • BONUS MARKS',
+        topics: [
+          {
+            id: 'cm-materials',
+            name: 'Construction Materials',
+            desc: 'Structural steel composition & behaviour; concrete constituents, mix design, short-term & long-term properties; bricks and mortar; timber; bitumen.'
+          },
+          {
+            id: 'cm-management',
+            name: 'Construction Management (CPM & PERT)',
+            desc: 'Types of construction projects; tendering & construction contracts; rate analysis & standard specifications; cost estimation; project planning and network analysis – PERT and CPM.'
+          }
+        ]
+      }
+    ];
+
+    const shonenQuotes = [
+      '"Steel bends before it breaks, concrete carries the load in silence—and an engineer who masters the fundamentals conquers the exam hall without fear!"',
+      '"Every numerical you solve today is one less monster waiting for you in the IIT Madras CBT arena."',
+      '"Don’t wish for an easier paper; forge a sharper mind! Master the NATs and zero negative marks will touch you."',
+      '"A skyscraper is built one floor at a time. Check off one topic today—your future AIR-1 self is watching!"',
+      '"In the final 3 hours, calm precision beats frantic speed. Trust your blueprints and strike with confidence!"'
+    ];
+    let currentQuoteIdx = 0;
+
+    function cycleMotivationQuote() {
+      playPenClick();
+      currentQuoteIdx = (currentQuoteIdx + 1) % shonenQuotes.length;
+      const el = document.getElementById('daily-quote');
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = shonenQuotes[currentQuoteIdx];
+        el.style.opacity = '1';
+      }, 140);
+    }
+
+    // =========================================================================
+    // 3. LIVE COUNTDOWN TO GATE 2027 CE (FEB 20, 2027, 09:30 AM IST)
+    // =========================================================================
+    function updateExamCountdown() {
+      const targetTime = new Date('2027-02-20T09:30:00+05:30').getTime();
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        document.getElementById('countdown-status').textContent = 'EXAM DAY LIVE!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 4. STATE, RANK PROGRESSION, FLOATING POPUPS & CHECKLIST RENDERING
+    // =========================================================================
+    const allTopicIds = gate2027Syllabus.flatMap(sec => sec.topics.map(t => t.id));
+    const STORAGE_KEY = 'gate2027_ce_manga_topics_v1';
+
+    let checkedTopics = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let collapsedSections = new Set();
+    let checklistFilter = 'ALL';
+    let lastKnownRank = null;
+    let resetConfirmArmed = false;
+
+    function saveCheckedTopics() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedTopics]));
+    }
+
+    function showInkToast(message) {
+      const toast = document.getElementById('ink-toast');
+      document.getElementById('ink-toast-text').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2200);
+    }
+
+    function spawnFloatingMarks(event, text) {
+      if (!event) return;
+      const rect = event.target.getBoundingClientRect();
+      const badge = document.createElement('div');
+      badge.className = 'floating-xp';
+      badge.textContent = text;
+      badge.style.left = `${Math.min(window.innerWidth - 110, Math.max(12, rect.left))}px`;
+      badge.style.top = `${Math.max(12, rect.top - 10)}px`;
+      document.body.appendChild(badge);
+      setTimeout(() => badge.remove(), 960);
+    }
+
+    function openRankUpModal(letter, title, quote) {
+      playRankUpFanfare();
+      document.getElementById('modal-rank-letter').textContent = letter;
+      document.getElementById('modal-rank-title').textContent = title;
+      document.getElementById('modal-rank-quote').textContent = quote;
+      const modal = document.getElementById('rankup-modal');
+      const card = document.getElementById('rankup-card');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      card.classList.remove('rankup-slam');
+      void card.offsetWidth;
+      card.classList.add('rankup-slam');
+    }
+
+    function closeRankUpModal() {
+      playPenClick();
+      const modal = document.getElementById('rankup-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function getRankDetails(pct) {
+      if (pct >= 95) {
+        return {
+          letter: 'S',
+          title: 'AIR-1 STRUCTURAL TITAN',
+          quote: '"Unstoppable! Every truss, soil layer, and equation bends to your command."'
+        };
+      } else if (pct >= 75) {
+        return {
+          letter: 'A',
+          title: 'CHIEF DESIGN COMMANDER',
+          quote: '"Elite aura unlocked! Polish your accuracy with full-length mock battles."'
+        };
+      } else if (pct >= 50) {
+        return {
+          letter: 'B',
+          title: 'VETERAN SITE TACTICIAN',
+          quote: '"Over halfway through the storm! Keep pushing your limits—Plus Ultra!"'
+        };
+      } else if (pct >= 25) {
+        return {
+          letter: 'C',
+          title: 'RISING FOUNDATION BUILDER',
+          quote: '"Momentum is building! Brick by brick, your rank is climbing."'
+        };
+      } else if (pct > 0) {
+        return {
+          letter: 'D',
+          title: 'IRON-WILL CADET',
+          quote: '"First ink spilled on paper! Consistency beats raw talent every single day."'
+        };
+      }
+      return {
+        letter: 'E',
+        title: 'APPRENTICE DRAFTER',
+        quote: '"Pick up your pen! Your first solved equation ignites the arc."'
+      };
+    }
+
+    function updateMasteryHUD(triggerRankAnimation = false) {
+      const totalTopics = allTopicIds.length;
+      const doneTopics = checkedTopics.size;
+      const pct = totalTopics === 0 ? 0 : Math.round((doneTopics / totalTopics) * 100);
+
+      let unlockedMarks = 0;
+      gate2027Syllabus.forEach(sec => {
+        const secDone = sec.topics.filter(t => checkedTopics.has(t.id)).length;
+        if (sec.topics.length > 0) {
+          unlockedMarks += (secDone / sec.topics.length) * sec.avgMarks;
+        }
+      });
+
+      const formattedMarks = unlockedMarks.toFixed(1);
+      const rank = getRankDetails(pct);
+
+      document.getElementById('topics-completed-count').textContent = `${doneTopics} / ${totalTopics}`;
+      document.getElementById('marks-unlocked-count').textContent = `${formattedMarks} / 100.0`;
+      document.getElementById('overall-percent-label').textContent = `${pct}%`;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('shonen-rank-letter').textContent = rank.letter;
+      document.getElementById('shonen-rank-title').textContent = rank.title;
+      document.getElementById('shonen-rank-quote').textContent = rank.quote;
+
+      // Update Sticky Top HUD
+      document.getElementById('hud-rank-badge').textContent = `${rank.letter}-RANK`;
+      document.getElementById('hud-marks-badge').textContent = `${formattedMarks}/100M`;
+
+      // Trigger Manga Rank-Up Modal if rank improved
+      const rankOrder = ['E', 'D', 'C', 'B', 'A', 'S'];
+      if (triggerRankAnimation && lastKnownRank && rankOrder.indexOf(rank.letter) > rankOrder.indexOf(lastKnownRank)) {
+        openRankUpModal(rank.letter, rank.title, rank.quote);
+      }
+      lastKnownRank = rank.letter;
+    }
+
+    function toggleTopic(topicId, topicName, topicMarks, event) {
+      const wasChecked = checkedTopics.has(topicId);
+      if (wasChecked) {
+        checkedTopics.delete(topicId);
+        playPenScratch(false);
+        showInkToast(`Unchecked: ${topicName}`);
+      } else {
+        checkedTopics.add(topicId);
+        playPenScratch(true);
+        spawnFloatingMarks(event, `+${topicMarks.toFixed(1)} MARKS!`);
+        showInkToast(`Mastered: ${topicName}`);
+      }
+      saveCheckedTopics();
+      updateMasteryHUD(!wasChecked);
+      renderChecklistCards();
+    }
+
+    function setChecklistFilter(filter) {
+      playPenClick();
+      checklistFilter = filter;
+      ['ALL', 'REMAINING', 'MASTERED'].forEach(key => {
+        const btn = document.getElementById(`filter-btn-${key}`);
+        if (key === filter) {
+          btn.className = 'px-2.5 py-1 font-mono text-[11px] font-extrabold bg-ink-black text-paper-card ' + (key !== 'ALL' ? 'border-l-2 border-ink-black' : '');
+        } else {
+          btn.className = 'px-2.5 py-1 font-mono text-[11px] font-bold hover:bg-paper-tint ' + (key !== 'ALL' ? 'border-l-2 border-ink-black' : '');
+        }
+      });
+      renderChecklistCards();
+    }
+
+    function toggleSectionCollapse(secId) {
+      playPenClick();
+      if (collapsedSections.has(secId)) {
+        collapsedSections.delete(secId);
+      } else {
+        collapsedSections.add(secId);
+      }
+      renderChecklistCards();
+    }
+
+    function expandCollapseAllChecklist(expand) {
+      if (expand) {
+        collapsedSections.clear();
+      } else {
+        gate2027Syllabus.forEach(s => collapsedSections.add(s.id));
+      }
+      renderChecklistCards();
+    }
+
+    // Random High-Yield Training Quest Picker
+    function drawRandomQuest() {
+      playPenClick();
+      const remaining = [];
+      gate2027Syllabus.forEach(sec => {
+        sec.topics.forEach(t => {
+          if (!checkedTopics.has(t.id)) {
+            remaining.push({ sec, topic: t });
+          }
+        });
+      });
+
+      if (remaining.length === 0) {
+        showInkToast('All 32 topics mastered! Ready for S-Rank Mock Battle!');
+        return;
+      }
+
+      // Ensure ALL filter is active so target card is visible
+      if (checklistFilter === 'MASTERED') {
+        setChecklistFilter('ALL');
+      }
+
+      const pick = remaining[Math.floor(Math.random() * remaining.length)];
+      collapsedSections.delete(pick.sec.id);
+      renderChecklistCards();
+
+      setTimeout(() => {
+        const el = document.getElementById(`topic-card-${pick.topic.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('quest-spotlight');
+          void el.offsetWidth;
+          el.classList.add('quest-spotlight');
+          playPenScratch(true);
+          showInkToast(`🎯 QUEST: ${pick.topic.name} (${pick.sec.title})`);
+        }
+      }, 80);
+    }
+
+    // Export / Import Backup for GitHub Pages Portability
+    function exportProgressJSON() {
+      playPenClick();
+      const payload = {
+        app: 'GATE-2027-CE-Manga-Tracker',
+        exportedAt: new Date().toISOString(),
+        completedTopics: [...checkedTopics]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gate2027_ce_progress_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showInkToast('Backup JSON downloaded!');
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.completedTopics)) {
+            const valid = parsed.completedTopics.filter(id => allTopicIds.includes(id));
+            checkedTopics = new Set(valid);
+            saveCheckedTopics();
+            updateMasteryHUD(false);
+            renderChecklistCards();
+            playPenScratch(true);
+            showInkToast(`Restored ${valid.length} mastered topics!`);
+          } else {
+            showInkToast('Invalid backup file format.');
+          }
+        } catch (err) {
+          showInkToast('Could not parse JSON backup.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function handleSafeReset() {
+      const btn = document.getElementById('reset-btn');
+      if (!resetConfirmArmed) {
+        playPenClick();
+        resetConfirmArmed = true;
+        btn.textContent = 'CONFIRM RESET?';
+        btn.classList.add('bg-ink-black', 'text-paper-card');
+        setTimeout(() => {
+          resetConfirmArmed = false;
+          btn.textContent = 'RESET';
+          btn.classList.remove('bg-ink-black', 'text-paper-card');
+        }, 3000);
+        return;
+      }
+      resetConfirmArmed = false;
+      btn.textContent = 'RESET';
+      btn.classList.remove('bg-ink-black', 'text-paper-card');
+      checkedTopics.clear();
+      saveCheckedTopics();
+      updateMasteryHUD(false);
+      renderChecklistCards();
+      playPenScratch(false);
+      showInkToast('Checklist wiped clean!');
+    }
+
+    // Render Panel 02: Full Weightage-Ranked Syllabus Table
+    function renderSyllabusTable() {
+      const tbody = document.getElementById('syllabus-table-body');
+      const emptyState = document.getElementById('table-empty-state');
+      const query = document.getElementById('table-search').value.trim().toLowerCase();
+      const tierFilter = document.getElementById('table-tier-filter').value;
+
+      const filtered = gate2027Syllabus.filter(sec => {
+        if (tierFilter === 'TIER-S' && !sec.tier.startsWith('TIER-S')) return false;
+        if (tierFilter === 'TIER-A' && !sec.tier.startsWith('TIER-A')) return false;
+        if (tierFilter === 'TIER-B' && !sec.tier.startsWith('TIER-B') && !sec.tier.startsWith('TIER-C')) return false;
+
+        if (!query) return true;
+        const matchSec = sec.title.toLowerCase().includes(query) || sec.sectionCode.toLowerCase().includes(query);
+        const matchTopic = sec.topics.some(t =>
+          t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)
+        );
+        return matchSec || matchTopic;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map((sec, idx) => {
+        const rowBg = idx % 2 === 0 ? 'bg-paper-card' : 'bg-paper-base/70';
+        const barPct = Math.min(100, Math.round((sec.avgMarks / 20) * 100));
+
+        const topicsListHtml = sec.topics.map(t => `
+          <div class="mb-2 last:mb-0">
+            <span class="font-bold text-ink-black underline decoration-ink-black/40">${t.name}:</span>
+            <span class="text-ink-muted">${t.desc}</span>
+          </div>
+        `).join('');
+
+        return `
+          <tr class="${rowBg} hover:bg-paper-tint/70 transition-colors align-top">
+            <td class="py-4 px-4 text-center">
+              <span class="inline-flex items-center justify-center w-10 h-10 border-2 border-ink-black ${sec.rank <= 3 ? 'bg-ink-black text-paper-card' : 'bg-paper-card text-ink-black'} font-manga text-xl shadow-ink-sm">
+                #${sec.rank}
+              </span>
+            </td>
+            <td class="py-4 px-4">
+              <span class="inline-block font-mono text-[10px] font-extrabold uppercase px-1.5 py-0.5 border border-ink-black bg-paper-tint mb-1">
+                ${sec.sectionCode}
+              </span>
+              <div class="font-bold text-sm sm:text-base text-ink-black leading-snug">
+                ${sec.title}
+              </div>
+            </td>
+            <td class="py-4 px-4">
+              <div class="font-mono font-extrabold text-sm text-ink-black">${sec.weightage}</div>
+              <div class="w-full h-2.5 border border-ink-black bg-paper-card mt-1.5 overflow-hidden">
+                <div class="h-full crosshatch" style="width: ${barPct}%"></div>
+              </div>
+            </td>
+            <td class="py-4 px-4 hidden md:table-cell">
+              <span class="inline-block font-mono text-[10px] font-bold px-2 py-1 border border-ink-black bg-paper-card">
+                ${sec.tier}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-xs leading-relaxed">
+              ${topicsListHtml}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Render Panel 03: Granular Topic-by-Topic Checklist Cards
+    function renderChecklistCards() {
+      const container = document.getElementById('checklist-container');
+
+      const cardsHtml = gate2027Syllabus.map(sec => {
+        const totalInSec = sec.topics.length;
+        const doneInSec = sec.topics.filter(t => checkedTopics.has(t.id)).length;
+        const secPct = Math.round((doneInSec / totalInSec) * 100);
+        const isSectionComplete = doneInSec === totalInSec;
+        const isCollapsed = collapsedSections.has(sec.id);
+        const topicWeight = sec.avgMarks / totalInSec;
+
+        const visibleTopics = sec.topics.filter(t => {
+          const isDone = checkedTopics.has(t.id);
+          if (checklistFilter === 'REMAINING') return !isDone;
+          if (checklistFilter === 'MASTERED') return isDone;
+          return true;
+        });
+
+        if (visibleTopics.length === 0 && checklistFilter !== 'ALL') {
+          return '';
+        }
+
+        const topicItemsHtml = visibleTopics.map(topic => {
+          const isChecked = checkedTopics.has(topic.id);
+          const safeName = topic.name.replace(/'/g, "\\'");
+          return `
+            <label id="topic-card-${topic.id}" class="flex items-start gap-3 p-3 border-2 ${isChecked ? 'border-ink-black bg-paper-tint/90' : 'border-ink-black/30 bg-paper-card hover:border-ink-black'} cursor-pointer transition-all select-none">
+              <input type="checkbox"
+                     class="ink-checkbox mt-0.5"
+                     ${isChecked ? 'checked' : ''}
+                     onchange="toggleTopic('${topic.id}', '${safeName}', ${topicWeight}, event)" />
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-xs sm:text-sm ${isChecked ? 'line-through text-ink-muted' : 'text-ink-black'}">
+                    ${topic.name}
+                  </span>
+                  <span class="font-mono text-[10px] font-extrabold px-1.5 py-0.5 ${isChecked ? 'bg-ink-black text-paper-card' : 'border border-ink-black/40 text-ink-muted'}">
+                    ${isChecked ? 'DONE' : `~${topicWeight.toFixed(1)}M`}
+                  </span>
+                </div>
+                <p class="text-[11px] text-ink-muted mt-1 leading-relaxed">
+                  ${topic.desc}
+                </p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        return `
+          <div class="manga-panel overflow-hidden flex flex-col">
+            <!-- Section Header -->
+            <div onclick="toggleSectionCollapse('${sec.id}')" class="p-4 sm:p-5 bg-paper-base border-b-2 border-ink-black cursor-pointer select-none flex items-center justify-between gap-3 hover:bg-paper-tint/60 transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 border-2 border-ink-black ${isSectionComplete ? 'bg-ink-black text-paper-card' : 'bg-paper-card text-ink-black'} font-manga text-lg flex items-center justify-center flex-shrink-0 shadow-ink-sm">
+                  #${sec.rank}
+                </span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-[10px] font-extrabold uppercase text-ink-muted">${sec.sectionCode} • ${sec.weightage}</span>
+                  </div>
+                  <h3 class="font-bold text-base sm:text-lg text-ink-black leading-tight">${sec.title}</h3>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="text-right">
+                  <span class="font-mono text-xs font-extrabold block">${doneInSec}/${totalInSec}</span>
+                  <div class="w-16 h-2 border border-ink-black bg-paper-card overflow-hidden mt-1">
+                    <div class="h-full crosshatch transition-all duration-300" style="width: ${secPct}%"></div>
+                  </div>
+                </div>
+                <svg class="w-5 h-5 text-ink-black transform transition-transform ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Granular Sub-Topics Checklist -->
+            <div class="${isCollapsed ? 'hidden' : 'block'} p-4 sm:p-5 space-y-2.5 flex-1 bg-paper-card">
+              ${topicItemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = cardsHtml || `
+        <div class="md:col-span-2 manga-panel p-8 text-center font-hand text-base text-ink-muted">
+          No topics in the "${checklistFilter}" filter view right now!
+        </div>
+      `;
+    }
+
+    // IntersectionObserver for Scroll-Reveal Manga Panels
+    function initScrollReveal() {
+      const panels = document.querySelectorAll('.reveal-panel');
+      if (!('IntersectionObserver' in window)) {
+        panels.forEach(p => p.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      panels.forEach(panel => observer.observe(panel));
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSoundUI();
+      updateExamCountdown();
+      setInterval(updateExamCountdown, 1000);
+      renderSyllabusTable();
+      updateMasteryHUD(false);
+      renderChecklistCards();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
